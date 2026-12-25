@@ -1,11 +1,27 @@
-﻿import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { products, edits, themes, collection } from "./catalog";
 import { Grid, Photo } from "./ui";
 import { useShop } from "./store";
 export function Home() {
   const { newsletter, update } = useShop(),
     [quote, setQuote] = useState(0);
+  const rail = useRef<HTMLDivElement>(null);
+  const [edit, setEdit] = useState(0);
+  function move(direction: number) {
+    const container = rail.current;
+    if (!container) return;
+    const stride =
+      container.children[1].getBoundingClientRect().left -
+      container.children[0].getBoundingClientRect().left;
+    container.scrollTo({
+      left: stride * (edit + direction),
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
   return (
     <>
       <section className="hero">
@@ -56,30 +72,71 @@ export function Home() {
             <span className="shortCopy">All five</span>
           </Link>
         </div>
-        <div className="edits">
+        <div
+          className="edits"
+          ref={rail}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            const stride =
+              el.children[1].getBoundingClientRect().left -
+              el.children[0].getBoundingClientRect().left;
+            if (stride > 0)
+              setEdit(
+                Math.max(
+                  0,
+                  Math.min(
+                    edits.length - 1,
+                    Math.round(el.scrollLeft / stride),
+                  ),
+                ),
+              );
+          }}
+        >
           {edits.map((name, i) => (
             <Link className="reveal" key={name} to={collection(i)}>
               <div className="crop">
                 <Photo id={"h" + (i + 2)} alt={name} />
               </div>
-              <div className="between">
-                <small>
-                  0{i + 1} · {themes[i]}
-                </small>
-                <small>Explore</small>
+              <div className="editCaption" data-selected={i === edit}>
+                <div className="between">
+                  <small>
+                    0{i + 1} · {themes[i]}
+                  </small>
+                  <small>Explore</small>
+                </div>
+                <h3>{name}</h3>
+                {
+                  [
+                    "Lustrous pure mulberry and organza drapes",
+                    "Ceremonial weaves crafted for generations",
+                    "Kadhua brocades in radiant gold zari",
+                    "Undisturbed looms and quiet textures",
+                    "Jewel tones for evening gatherings",
+                  ][i]
+                }
               </div>
-              <h3>{name}</h3>
-              {
-                [
-                  "Lustrous pure mulberry and organza drapes",
-                  "Ceremonial weaves crafted for generations",
-                  "Kadhua brocades in radiant gold zari",
-                  "Undisturbed looms and quiet textures",
-                  "Jewel tones for evening gatherings",
-                ][i]
-              }
             </Link>
           ))}
+        </div>
+        <div className="railNav">
+          <button
+            aria-label="Previous collection"
+            disabled={!edit}
+            onClick={() => move(-1)}
+          >
+            <ChevronLeft size={19} />
+          </button>
+          <div className="railTrack">
+            <div style={{ transform: "translateX(" + edit * 100 + "%)" }} />
+          </div>
+          <small aria-live="polite">0{edit + 1} / 05</small>
+          <button
+            aria-label="Next collection"
+            disabled={edit === edits.length - 1}
+            onClick={() => move(1)}
+          >
+            <ChevronRight size={19} />
+          </button>
         </div>
       </section>
       <section className="tint space">

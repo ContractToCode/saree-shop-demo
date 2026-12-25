@@ -1,11 +1,11 @@
-﻿import { useState } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import {
   Link,
   useParams,
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
-import { ZoomIn } from "lucide-react";
+import { ZoomIn, SlidersHorizontal } from "lucide-react";
 import {
   collection,
   edits,
@@ -21,6 +21,8 @@ export function Collection({ mode = "collection" }: { mode?: string }) {
   const [params, set] = useSearchParams(),
     { saved } = useShop();
   const get = (k: string) => params.get(k) || "";
+  const [expanded, expand] = useState(false);
+  const active = ["edit", "fabric", "color", "price"].filter(get).length;
   function put(k: string, value: string) {
     const next = new URLSearchParams(params);
     if (value) next.set(k, value);
@@ -68,7 +70,7 @@ export function Collection({ mode = "collection" }: { mode?: string }) {
           </div>
           <div className="wrap heroBody">
             <small className="eyebrow">Curated archive · Edition IV</small>
-            <h1 key={get("edit") + get("sort")}>
+            <h1>
               {get("edit")
                 ? edits[+get("edit")]
                 : get("sort") === "Newest"
@@ -95,18 +97,31 @@ export function Collection({ mode = "collection" }: { mode?: string }) {
             value={get("q")}
             onChange={(e) => put("q", e.target.value)}
           />
-          {select("edit", "All collections", edits)}
-          {select("fabric", "All fabrics", [
-            ...new Set(products.map((p) => p.fabric)),
-          ])}
-          {select("color", "All colours", [
-            ...new Set(products.map((p) => p.color)),
-          ])}
-          {select("price", "All prices", [
-            "Under ₹20,000",
-            "₹20,000 and above",
-          ])}
-          <small aria-live="polite">{list.length} pieces</small>
+          <button
+            className="filterToggle label"
+            aria-expanded={expanded}
+            aria-controls="refinements"
+            onClick={() => expand(!expanded)}
+          >
+            <SlidersHorizontal size={16} />
+            Filters{active ? " (" + active + ")" : ""}
+          </button>
+          <div id="refinements" className={expanded ? "expanded" : ""}>
+            {select("edit", "All collections", edits)}
+            {select("fabric", "All fabrics", [
+              ...new Set(products.map((p) => p.fabric)),
+            ])}
+            {select("color", "All colours", [
+              ...new Set(products.map((p) => p.color)),
+            ])}
+            {select("price", "All prices", [
+              "Under ₹20,000",
+              "₹20,000 and above",
+            ])}
+          </div>
+          <small aria-live="polite">
+            {list.length} {list.length === 1 ? "piece" : "pieces"}
+          </small>
           {select("sort", "Featured", [
             "Price low to high",
             "Price high to low",
@@ -118,7 +133,7 @@ export function Collection({ mode = "collection" }: { mode?: string }) {
             Reset filters
           </button>
         )}
-        <div className="py-12">
+        <div className="results py-12">
           {list.length ? (
             <Grid list={list} />
           ) : (
@@ -144,6 +159,37 @@ export function ProductPage() {
     [qty, setQty] = useState(1),
     [stitched, stitch] = useState(false),
     [estimate, show] = useState("");
+  const zoomArea = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const purchase = useRef<HTMLDivElement>(null);
+  const priceRow = useRef<HTMLDivElement>(null);
+  const [priceVisible, setPriceVisible] = useState(false);
+  const [showBar, setShowBar] = useState(false);
+  useLayoutEffect(() => {
+    const button = purchase.current;
+    if (!button || !priceRow.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) =>
+        setShowBar(!entry.isIntersecting && entry.boundingClientRect.top > 0),
+      { rootMargin: "0px 0px 80px" },
+    );
+    observer.observe(button);
+    const priceObserver = new IntersectionObserver(
+      ([entry]) => setPriceVisible(entry.isIntersecting),
+      { rootMargin: "0px 0px -72px", threshold: 0.5 },
+    );
+    priceObserver.observe(priceRow.current);
+    return () => {
+      observer.disconnect();
+      priceObserver.disconnect();
+    };
+  }, [p]);
+  useLayoutEffect(() => {
+    const area = zoomArea.current;
+    if (!zoom || !area) return;
+    area.scrollLeft = (area.scrollWidth - area.clientWidth) / 2;
+    area.scrollTop = (area.scrollHeight - area.clientHeight) / 2;
+  }, [zoom]);
   if (!p) return <Empty title="Saree unavailable" />;
   const available = remaining(p),
     n = Math.min(qty, available),
@@ -164,6 +210,20 @@ export function ProductPage() {
                 aria-label={"Image " + (i + 1)}
                 aria-pressed={photo === i}
                 onClick={() => setPhoto(i)}
+                onKeyDown={(event) => {
+                  const step = ["ArrowRight", "ArrowDown"].includes(event.key)
+                    ? 1
+                    : ["ArrowLeft", "ArrowUp"].includes(event.key)
+                      ? -1
+                      : 0;
+                  if (!step) return;
+                  event.preventDefault();
+                  const next = (i + step + p.photos.length) % p.photos.length;
+                  setPhoto(next);
+                  event.currentTarget.parentElement
+                    ?.querySelectorAll("button")
+                    [next].focus();
+                }}
               >
                 <Photo
                   id={id}
@@ -172,7 +232,31 @@ export function ProductPage() {
               </button>
             ))}
           </div>
-          <button className="mainPhoto" onClick={() => setZoom(true)}>
+          <button
+            className="mainPhoto"
+            onTouchStart={(e) => {
+              const finger = e.touches[0];
+              touch.current =
+                e.touches.length === 1
+                  ? { x: finger.clientX, y: finger.clientY }
+                  : null;
+            }}
+            onTouchCancel={() => (touch.current = null)}
+            onTouchEnd={(e) => {
+              const start = touch.current;
+              touch.current = null;
+              if (!start) return;
+              const dx = e.changedTouches[0].clientX - start.x;
+              const dy = e.changedTouches[0].clientY - start.y;
+              if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.5)
+                setPhoto(
+                  (current) =>
+                    (current + (dx < 0 ? 1 : -1) + p.photos.length) %
+                    p.photos.length,
+                );
+            }}
+            onClick={() => setZoom(true)}
+          >
             <Photo
               key={photo}
               priority
@@ -192,12 +276,16 @@ export function ProductPage() {
             <h1>{p.name}</h1>
             <Save p={p} />
           </div>
-          <div className="between">
+          <div className="between" ref={priceRow}>
             <h3>
               {money(p.price)}{" "}
               {p.original > 0 && <del>{money(p.original)}</del>}
             </h3>
-            <small className="green">In stock · {available} available</small>
+            <small className="green" aria-live="polite">
+              {available
+                ? "In stock · " + available + " available"
+                : "All pieces in bag"}
+            </small>
           </div>
           Inclusive of all taxes. Complimentary shipping.
           <p>{p.description}</p>
@@ -217,45 +305,76 @@ export function ProductPage() {
               <small>Delivery estimate</small>3–5 business days
             </div>
           </div>
-          <small className="mt-6 mb-2">Blouse piece option</small>
-          <div className="flex gap-2">
-            {["Unstitched · Included", "Tailoring + ₹1,500"].map((label, i) => (
-              <button
-                key={label}
-                className={
-                  "btn flex-1 " + (stitched === !!i ? "" : "outlineBtn")
-                }
-                onClick={() => stitch(!!i)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {available ? (
-            <>
-              <div className="flex gap-3 my-4">
-                <Quantity value={n} max={available} onChange={setQty} />
+          <div ref={purchase} className="purchase">
+            <small className="mt-6 mb-2">Blouse piece option</small>
+            <div className="flex gap-2">
+              {["Unstitched · Included", "Tailoring + ₹1,500"].map(
+                (label, i) => (
+                  <button
+                    key={label}
+                    aria-pressed={stitched === !!i}
+                    className={
+                      "btn flex-1 " + (stitched === !!i ? "" : "outlineBtn")
+                    }
+                    onClick={() => stitch(!!i)}
+                  >
+                    {label}
+                  </button>
+                ),
+              )}
+            </div>
+            {available ? (
+              <>
+                <div className="flex gap-3 my-4">
+                  <Quantity value={n} max={available} onChange={setQty} />
+                  <button
+                    className="btn flex-1"
+                    onClick={() => add(p, n, stitched)}
+                  >
+                    Add to bag
+                  </button>
+                </div>
                 <button
-                  className="btn flex-1"
-                  onClick={() => add(p, n, stitched)}
+                  className="btn outlineBtn w-full"
+                  onClick={() => {
+                    add(p, n, stitched, false);
+                    go("/checkout");
+                  }}
                 >
-                  Add to bag
+                  Buy now
                 </button>
-              </div>
-              <button
-                className="btn outlineBtn w-full"
-                onClick={() => {
-                  add(p, n, stitched, false);
-                  go("/checkout");
-                }}
-              >
-                Buy now
+              </>
+            ) : (
+              <button className="btn w-full my-4" onClick={() => open("bag")}>
+                All pieces in bag · View bag
               </button>
-            </>
-          ) : (
-            <button className="btn w-full my-4" onClick={() => open("bag")}>
-              All pieces in bag · View bag
-            </button>
+            )}
+          </div>
+          {showBar && (
+            <div className="buyBar">
+              {!priceVisible && (
+                <div>
+                  <small>{n > 1 ? n + " pieces" : "Price"}</small>
+                  <h3>{money((n || 1) * (p.price + (stitched ? 1500 : 0)))}</h3>
+                </div>
+              )}
+              <button
+                className="btn"
+                onClick={() =>
+                  available
+                    ? purchase.current?.scrollIntoView({
+                        block: "center",
+                        behavior: matchMedia("(prefers-reduced-motion: reduce)")
+                          .matches
+                          ? "instant"
+                          : "smooth",
+                      })
+                    : open("bag")
+                }
+              >
+                {available ? "Choose options" : "View bag"}
+              </button>
+            </div>
           )}
           <details open>
             <summary>Product details & craft</summary>Handwoven in{" "}
@@ -271,8 +390,15 @@ export function ProductPage() {
             <summary>Check delivery</summary>
             <form
               className="flex"
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
+                const pin = e.currentTarget.querySelector("input")!;
+                if (!pin.validity.valid) {
+                  show("Enter a 6-digit Indian PIN starting with 1–9.");
+                  pin.focus();
+                  return;
+                }
                 show("Estimated delivery in India within 3–5 business days.");
               }}
             >
@@ -280,12 +406,17 @@ export function ProductPage() {
                 required
                 pattern="[1-9][0-9]{5}"
                 aria-label="Delivery PIN"
+                inputMode="numeric"
+                aria-invalid={estimate.startsWith("Enter")}
+                aria-describedby="pin-feedback"
                 placeholder="6-digit PIN"
                 onChange={() => show("")}
               />
               <button className="btn">Check</button>
             </form>
-            <div role="status">{estimate}</div>
+            <div id="pin-feedback" role="status">
+              {estimate}
+            </div>
           </details>
         </div>
       </div>
@@ -296,10 +427,12 @@ export function ProductPage() {
       {zoom && (
         <Dialog close={() => setZoom(false)}>
           <div
+            ref={zoomArea}
             className="zoom"
             tabIndex={0}
             aria-label="Zoomed weave. Use arrow keys to pan."
-            onMouseMove={(e) => {
+            onPointerMove={(e) => {
+              if (e.pointerType !== "mouse") return;
               const el = e.currentTarget;
               const box = el.getBoundingClientRect();
               el.scrollLeft =
@@ -317,5 +450,3 @@ export function ProductPage() {
     </div>
   );
 }
-
-

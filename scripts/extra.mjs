@@ -38,6 +38,7 @@ try {
   await page.tap('dialog button:text-is("Collections")');
   await page.tap('dialog a[href="/collection?edit=2"]');
   await page.waitForSelector("article");
+  await page.tap(".filterToggle");
   await page.selectOption('[aria-label="All collections"]', "1");
   await page.getByRole("heading", { name: "Bridal Heirlooms" }).waitFor();
   await page.tap("article a");

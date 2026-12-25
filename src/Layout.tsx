@@ -1,6 +1,13 @@
 ﻿import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Menu, Search, ShoppingBag, Heart, ArrowLeft } from "lucide-react";
+import {
+  Menu,
+  Search,
+  ShoppingBag,
+  Heart,
+  ArrowLeft,
+  ChevronRight,
+} from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import { collection, edits, search, money } from "./catalog";
 import { useShop } from "./store";
@@ -54,7 +61,10 @@ export function Header({ checkout }: { checkout: boolean }) {
   const links = (
     <>
       <NavLink to="/collection">Sarees</NavLink>
-      <button onClick={() => open("collections")}>Collections</button>
+      <button onClick={() => open("collections")}>
+        Collections
+        <ChevronRight size={18} />
+      </button>
       <Link to="/collection?sort=Newest">New Arrivals</Link>
       <Link to="/#craft">Our Craft</Link>
     </>
@@ -74,7 +84,7 @@ export function Header({ checkout }: { checkout: boolean }) {
       <div className="announcement">
         Complimentary Shipping <span>on Orders </span>Above ₹5,000
       </div>
-      <header>
+      <header className="shopHeader">
         <nav className="wrap between">
           <div className="desktop">{links}</div>
           <button
@@ -128,9 +138,13 @@ export function Header({ checkout }: { checkout: boolean }) {
               </div>
             ) : panel === "collections" ? (
               <div className="menu">
+                <button className="backMenu label" onClick={() => open("menu")}>
+                  <ArrowLeft size={16} /> Menu
+                </button>
                 <h2>Collections</h2>
                 {edits.map((s, i) => (
                   <Link key={s} to={collection(i)}>
+                    <Photo id={"h" + (i + 2)} />
                     {s}
                   </Link>
                 ))}
@@ -143,7 +157,7 @@ export function Header({ checkout }: { checkout: boolean }) {
                 <h2>Your Shopping Bag ({count})</h2>
                 <Lines />
                 {count ? (
-                  <>
+                  <div className="bagActions">
                     <div className="between my-8">
                       <h3>Subtotal</h3>
                       {money(subtotal)}
@@ -158,7 +172,7 @@ export function Header({ checkout }: { checkout: boolean }) {
                     >
                       View bag
                     </Link>
-                  </>
+                  </div>
                 ) : (
                   <Link className="btn" to="/collection">
                     Explore collection

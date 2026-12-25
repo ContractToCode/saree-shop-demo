@@ -100,17 +100,49 @@ const fields = [
   "State",
   "PIN code",
 ];
+function fieldError(input: HTMLInputElement) {
+  if (!input.value.trim())
+    return input.name === "PIN code"
+      ? "Enter your PIN code."
+      : "Enter your " + input.name.toLowerCase() + ".";
+  if (input.validity.valid) return "";
+  switch (input.name) {
+    case "Email address":
+      return "Use an email address like name@example.com.";
+    case "Phone number":
+      return "Enter a 10-digit Indian mobile number, with or without +91.";
+    case "PIN code":
+      return "Enter a 6-digit Indian PIN starting with 1–9.";
+    default:
+      return "Check this field.";
+  }
+}
 export function Checkout() {
   const { count, subtotal, profile, orders, bag, update } = useShop(),
     go = useNavigate();
   const [fee, set] = useState(0),
     [payment, pay] = useState("Card");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  function validate(input: HTMLInputElement) {
+    const { name } = input;
+    const message = fieldError(input);
+    setErrors((previous) => ({ ...previous, [name]: message }));
+  }
   function field(name: string) {
     const i = fields.indexOf(name);
+    const id = "checkout-" + i;
     return (
-      <label key={name} className={i === 2 || i === 3 ? "col-span-full" : ""}>
-        {name}
+      <div key={name} className={i === 2 || i === 3 ? "col-span-full" : ""}>
+        <label htmlFor={id}>{name}</label>
         <input
+          id={id}
+          aria-invalid={!!errors[name]}
+          aria-describedby={errors[name] ? id + "-error" : undefined}
+          inputMode={i === 6 ? "numeric" : undefined}
+          onBlur={(e) => validate(e.currentTarget)}
+          onChange={(e) => {
+            if (errors[name]) validate(e.currentTarget);
+          }}
           required
           name={name}
           defaultValue={profile[name]}
@@ -135,22 +167,31 @@ export function Checkout() {
                   ? undefined
                   : ".*\\S.*"
           }
-          title={
-            i === 6
-              ? "6-digit Indian PIN"
-              : i === 2
-                ? "10-digit Indian mobile number"
-                : undefined
-          }
         />
-      </label>
+        <div className="fieldError" id={id + "-error"} aria-live="polite">
+          {errors[name]}
+        </div>
+      </div>
     );
   }
   return count ? (
     <form
       className="wrap columns space checkout"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        const inputs = Array.from(
+          e.currentTarget.querySelectorAll<HTMLInputElement>("input[required]"),
+        );
+        const issues = Object.fromEntries(
+          inputs.map((input) => [input.name, fieldError(input)]),
+        );
+        setErrors(issues);
+        const first = inputs.find((input) => issues[input.name]);
+        if (first) {
+          first.focus();
+          return;
+        }
         const form = new FormData(e.currentTarget),
           number = "OR" + Date.now().toString().slice(-9);
         update({

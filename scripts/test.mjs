@@ -79,6 +79,7 @@ async function run(width) {
     await p.waitForTimeout(1500);
     await p.mouse.move(1, 1);
     await shot("collection");
+    if (mobile) await click(".filterToggle");
     for (const [name, value, count] of [
       ["All colours", "Emerald", 2],
       ["All fabrics", "Kanjivaram Silk", 1],
@@ -171,7 +172,11 @@ async function run(width) {
     await p.waitForTimeout(600);
     assert.ok(
       Math.abs(
-        await L("#story").evaluate((e) => e.getBoundingClientRect().top),
+        await L("#story").evaluate(
+          (e) =>
+            e.getBoundingClientRect().top -
+            parseFloat(getComputedStyle(e).scrollMarginTop),
+        ),
       ) < 10,
     );
   } catch (e) {

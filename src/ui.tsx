@@ -29,7 +29,8 @@ export function Photo({
             (["h1", "h13"].includes(id) ? 1376 : id === "h11" ? 1200 : 896) +
             "w"
       }
-      sizes="(max-width: 700px) 95vw, 40vw"
+      sizes={priority ? undefined : "auto, (max-width: 700px) 90vw, 40vw"}
+      fetchPriority={priority ? "high" : "auto"}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
     />
@@ -109,7 +110,10 @@ export function Grid({
             {money(p.price)}
           </Link>
           <div className="between actions">
-            <button onClick={() => open(p)}>Quick view</button>
+            <button aria-label={"Quick view " + p.name} onClick={() => open(p)}>
+              <Eye size={18} />
+              <span>Quick view</span>
+            </button>
             {home ? (
               <Link to={"/product/" + p.id}>View details</Link>
             ) : (

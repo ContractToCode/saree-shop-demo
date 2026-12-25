@@ -15,7 +15,7 @@ export function useEditorial(path: string, hash: string, reduce: boolean) {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
-    if (reduce) return;
+    if (reduce || matchMedia("(pointer: coarse)").matches) return;
     const lenis = new Lenis({
       autoRaf: true,
       duration: 0.85,
@@ -27,7 +27,9 @@ export function useEditorial(path: string, hash: string, reduce: boolean) {
   useGSAP(
     () => {
       if (reduce) return;
+      const phone = matchMedia("(max-width: 600px)").matches;
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      if (phone) tl.timeScale(1.45);
       if (intro) {
         sessionStorage.ordhaniSeen = "1";
         tl.from(".intro .brand", {
@@ -56,33 +58,55 @@ export function useEditorial(path: string, hash: string, reduce: boolean) {
           { opacity: 0, y: 12, stagger: 0.07 },
           start + 0.16,
         );
-        const split = SplitText.create(".hero h1", {
-          type: "words",
-          mask: "words",
-        });
+        // The archive title can change while the route stays mounted.
+        // Keep its text in normal flow, independent of the image mask.
+        if (path === "/") {
+          const split = SplitText.create(".hero h1", {
+            type: "words",
+            mask: "words",
+          });
+          tl.from(
+            split.words,
+            {
+              yPercent: 105,
+              duration: 0.75,
+              stagger: 0.055,
+              onComplete: () => split.revert(),
+            },
+            start + 0.25,
+          );
+        } else {
+          tl.from(
+            ".archive h1",
+            {
+              y: 14,
+              opacity: 0,
+              duration: 0.58,
+              clearProps: "transform,opacity",
+            },
+            start + 0.2,
+          );
+        }
         tl.from(
-          split.words,
-          { yPercent: 105, duration: 0.75, stagger: 0.055 },
-          start + 0.25,
-        ).from(
           ".heroBody p,.heroButtons a,.caption",
           { opacity: 0, y: 16, stagger: 0.075, duration: 0.55 },
           start + 0.64,
         );
-        gsap.to(".scene img", {
-          yPercent: 8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: hero,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
+        if (!phone)
+          gsap.to(".scene img", {
+            yPercent: 8,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
       }
       if (path === "/") {
         document
-          .querySelectorAll<HTMLElement>(".reveal")
+          .querySelectorAll<HTMLElement>(phone ? ".story .reveal" : ".reveal")
           .forEach((el, i) =>
             gsap.from(el, {
               clipPath: "inset(0 0 15% 0)",
