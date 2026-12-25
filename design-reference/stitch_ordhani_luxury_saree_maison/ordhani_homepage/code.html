@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORDHANI — The House of Indian Sarees</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'burgundy': '#481725',
+        'antique-gold': '#B59660',
+        'warm-ivory': '#F8F3EA',
+        'deep-espresso': '#251C19',
+        'royal-emerald': '#174638',
+        'primary': '#481725',
+        'on-primary': '#F8F3EA',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#380A19',
+        'secondary': '#174638',
+        'on-secondary': '#F8F3EA',
+        'surface': '#F8F3EA',
+        'on-surface': '#251C19',
+        'surface-container-low': '#F3ECE0',
+        'surface-container': '#EDE4D5',
+        'surface-container-high': '#E5DAC8',
+        'on-surface-variant': '#504441',
+        'outline': '#827470',
+        'outline-variant': '#D4C3BE',
+        'success': '#174638',
+        'on-success': '#F8F3EA',
+        'warning': '#8F7340',
+        'on-warning': '#070707',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '20px',
+        'page-margin-desktop': '48px',
+      },
+      fontFamily: {
+        'display': ['"Libre Bodoni"', 'sans-serif'],
+        'headline': ['"Libre Bodoni"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.8px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-reveal': '600ms',
+        'surface-enter': '350ms',
+        'surface-exit': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-reveal': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Announcement Bar -->
+    <div class="bg-primary text-on-primary py-gutter-sm px-gutter-lg text-center">
+      <p class="font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">
+        Complimentary Shipping on Orders Above ₹5,000
+      </p>
+    </div>
+
+    <!-- Primary Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-page-margin-desktop h-20 grid grid-cols-3 items-center gap-gutter-md">
+        <nav aria-label="Primary" class="flex items-center gap-gutter-xl">
+          <a href="../collection/Collection.html" class="font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Sarees</a>
+          <a href="#collections" class="font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Collections</a>
+          <a href="#bestsellers" class="font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">New Arrivals</a>
+          <a href="#craftsmanship" class="font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Our Craft</a>
+        </nav>
+
+        <div class="flex flex-col items-center justify-center">
+          <a href="Homepage.html" class="flex flex-col items-center group" aria-label="ORDHANI — The House of Indian Sarees">
+            <span class="font-display text-headline-md tracking-widest uppercase text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-md">
+              ORDHANI
+            </span>
+            <span class="w-8 h-px bg-antique-gold mt-0.5 transition-all duration-state-change group-hover:w-12"></span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-lg">
+          <a href="../collection/Collection.html" class="font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Search</a>
+          <a href="#newsletter" class="font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Account</a>
+          <button type="button" aria-label="Wishlist" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-md">Wishlist</span>
+          </button>
+          <button type="button" id="open-bag-btn" aria-label="Open Shopping Bag" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md">Bag (<span id="bag-count">2</span>)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="relative w-full min-h-[820px] bg-deep-espresso overflow-hidden flex items-end">
+        <img src="images/image_1.png" alt="Poised Indian woman draped in an ORDHANI deep burgundy Banarasi silk saree with antique gold zari border" class="absolute inset-0 w-full h-full object-cover object-top">
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-espresso/95 via-deep-espresso/80 to-deep-espresso/35"></div>
+        <div class="relative z-10 w-full max-w-[1360px] mx-auto px-page-margin-desktop pb-section-md pt-section-lg animate-fade-up flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-px bg-antique-gold" aria-hidden="true"></span>
+              <p class="font-label text-label-md uppercase tracking-widest text-warm-ivory" data-design-text-token="label-md">
+                The House of Indian Sarees · Heritage, Woven Into Elegance
+              </p>
+            </div>
+            <h1 class="font-display text-display-lg text-warm-ivory text-balance" data-design-text-token="display-lg">
+              THE ART OF TIMELESS DRAPING
+            </h1>
+            <p class="font-body text-body-lg text-warm-ivory/90 max-w-prose text-pretty" data-design-text-token="body-lg">
+              Discover the beauty of Indian craftsmanship, where every thread tells a story.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="../collection/Collection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">EXPLORE COLLECTION</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#brand-story" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-transparent text-warm-ivory border border-warm-ivory px-gutter-xl py-gutter-md uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-deep-espresso">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">DISCOVER OUR STORY</span>
+              </a>
+            </div>
+          </div>
+          <div class="hidden lg:flex flex-col items-end text-right border-r border-antique-gold pr-gutter-md pb-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-warm-ivory/80" data-design-text-token="label-sm">Couture Campaign</span>
+            <span class="font-body text-body-md text-warm-ivory" data-design-text-token="body-md">Banarasi Katan Silk · Varanasi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Collections (Asymmetrical Editorial Layout) -->
+      <section id="collections" class="max-w-[1360px] mx-auto px-page-margin-desktop py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-section-sm border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-md">Curated Houses</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Featured Collections</h2>
+          </div>
+          <a href="../collection/Collection.html" class="font-label text-label-md uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">
+            View All Five Edits
+          </a>
+        </div>
+
+        <!-- Asymmetrical Row 1: 7 cols + 5 cols -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl mb-section-sm items-start">
+          <a href="../collection/Collection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="lg:col-span-7 group block bg-surface">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low mb-gutter-md">
+              <img src="images/image_2.png" alt="The Silk Edit — warm ivory pure mulberry silk saree" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">01 · Mulberry &amp; Organza</span>
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change mt-gutter-xs" data-design-text-token="headline-md">The Silk Edit</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Luminous pure mulberry and organza drapes</p>
+              </div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Explore</span>
+            </div>
+          </a>
+
+          <a href="../collection/Collection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="lg:col-span-5 lg:mt-section-sm group block bg-surface">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container-low mb-gutter-md">
+              <img src="images/image_3.png" alt="Bridal Heirlooms — deep burgundy Katan silk bridal saree" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">02 · Ceremonial Couture</span>
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change mt-gutter-xs" data-design-text-token="headline-md">Bridal Heirlooms</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ceremonial weaves crafted for generations</p>
+              </div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Explore</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Asymmetrical Row 2: 3 Editorial Plates -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-start">
+          <a href="../collection/Collection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-surface">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container-low mb-gutter-md">
+              <img src="images/image_4.png" alt="Banarasi Collection — rich burgundy kadhua brocade saree" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">03 · Varanasi</span>
+                <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change mt-gutter-xs" data-design-text-token="headline-sm">Banarasi Collection</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kadhua brocades in tested gold zari</p>
+              </div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Explore</span>
+            </div>
+          </a>
+
+          <a href="../collection/Collection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-surface md:mt-gutter-xl">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container-low mb-gutter-md">
+              <img src="images/image_5.png" alt="Handwoven Stories — unbleached ivory tussar silk saree" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">04 · Artisanal Loom</span>
+                <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change mt-gutter-xs" data-design-text-token="headline-sm">Handwoven Stories</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Unbleached tussar and quiet textures</p>
+              </div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Explore</span>
+            </div>
+          </a>
+
+          <a href="../collection/Collection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-surface">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container-low mb-gutter-md">
+              <img src="images/image_6.png" alt="Festive Elegance — royal emerald green silk saree" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">05 · Evening Silk</span>
+                <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change mt-gutter-xs" data-design-text-token="headline-sm">Festive Elegance</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Jewel-toned silks for evening gatherings</p>
+              </div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Explore</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Bestsellers: THE MOST LOVED -->
+      <section id="bestsellers" class="bg-surface-container-low py-section-lg border-y border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-page-margin-desktop">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-section-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface uppercase tracking-wide" data-design-text-token="headline-lg">THE MOST LOVED</h2>
+              <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Exceptional pieces, chosen to be treasured.</p>
+            </div>
+            <a href="../collection/Collection.html" class="font-label text-label-md uppercase tracking-widest text-primary hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">
+              Shop All Bestsellers
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl items-stretch">
+            <!-- Product 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col bg-surface p-gutter-md h-full">
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container mb-gutter-md">
+                <img src="images/image_7.png" alt="Royal Banarasi Silk Saree in deep burgundy" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+                <button type="button" aria-label="Save Royal Banarasi Silk Saree to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 bg-surface/90 text-on-surface flex items-center justify-center transition-colors duration-state-change hover:text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <header class="flex flex-col gap-gutter-xs mb-gutter-md flex-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Pure Katan Banarasi Silk</span>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Royal Banarasi Silk Saree</h3>
+                <p class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹12,999</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <button type="button" data-quick-view="Royal Banarasi Silk Saree|Pure Katan Banarasi Silk|₹12,999|../../images/prod_royal_banarasi.jpg" class="font-label text-label-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Quick View</span>
+                </button>
+                <a href="../product-detail/ProductDetail.html" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">View Details</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Product 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col bg-surface p-gutter-md h-full">
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container mb-gutter-md">
+                <img src="images/image_8.png" alt="Midnight Zari Silk Saree in deep espresso" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+                <button type="button" aria-label="Save Midnight Zari Silk Saree to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 bg-surface/90 text-on-surface flex items-center justify-center transition-colors duration-state-change hover:text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <header class="flex flex-col gap-gutter-xs mb-gutter-md flex-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Handwoven Zari Organza Silk</span>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Midnight Zari Silk Saree</h3>
+                <p class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹18,499</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <button type="button" data-quick-view="Midnight Zari Silk Saree|Handwoven Zari Organza Silk|₹18,499|../../images/prod_midnight_zari.jpg" class="font-label text-label-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Quick View</span>
+                </button>
+                <a href="../product-detail/ProductDetail.html" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">View Details</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Product 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col bg-surface p-gutter-md h-full">
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container mb-gutter-md">
+                <img src="images/image_9.png" alt="Heritage Kanjivaram Saree with temple border" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+                <button type="button" aria-label="Save Heritage Kanjivaram Saree to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 bg-surface/90 text-on-surface flex items-center justify-center transition-colors duration-state-change hover:text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <header class="flex flex-col gap-gutter-xs mb-gutter-md flex-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Pure Mulberry Kanjivaram</span>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Heritage Kanjivaram Saree</h3>
+                <p class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹24,999</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <button type="button" data-quick-view="Heritage Kanjivaram Saree|Pure Mulberry Kanjivaram|₹24,999|../../images/prod_heritage_kanjivaram.jpg" class="font-label text-label-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Quick View</span>
+                </button>
+                <a href="../product-detail/ProductDetail.html" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">View Details</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Product 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col bg-surface p-gutter-md h-full">
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container mb-gutter-md">
+                <img src="images/image_10.png" alt="Emerald Bridal Silk Saree in royal emerald green" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
+                <button type="button" aria-label="Save Emerald Bridal Silk Saree to wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 bg-surface/90 text-on-surface flex items-center justify-center transition-colors duration-state-change hover:text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <header class="flex flex-col gap-gutter-xs mb-gutter-md flex-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Royal Emerald Bridal Silk</span>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Emerald Bridal Silk Saree</h3>
+                <p class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹32,999</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <button type="button" data-quick-view="Emerald Bridal Silk Saree|Royal Emerald Bridal Silk|₹32,999|../../images/prod_emerald_bridal.jpg" class="font-label text-label-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Quick View</span>
+                </button>
+                <a href="../product-detail/ProductDetail.html" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">View Details</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Story -->
+      <section id="brand-story" class="max-w-[1360px] mx-auto px-page-margin-desktop py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 aspect-[4/3] overflow-hidden bg-surface-container-low">
+            <img src="images/image_11.png" alt="Master Indian handloom weaver interlacing gold zari threads on a wooden pit loom" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-5 lg:pl-gutter-xl flex flex-col gap-gutter-lg">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-md">Our Heritage</span>
+            <h2 class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+              MORE THAN A SAREE. A LEGACY.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Rooted in India&#39;s extraordinary textile traditions, ORDHANI celebrates the artistry, heritage and craftsmanship woven into every drape.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Working directly with fourth-generation master weavers across Varanasi and Kanchipuram, each loom-woven heirloom requires between 120 and 400 hours of quiet devotion.
+            </p>
+            <div>
+              <a href="#craftsmanship" class="inline-flex items-center justify-center bg-transparent text-on-surface border border-on-surface px-gutter-xl py-gutter-md uppercase tracking-widest transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Read the Atelier Journal</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Craftsmanship Section -->
+      <section id="craftsmanship" class="bg-surface-container-low py-section-lg border-t border-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg order-2 lg:order-1">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-md">Savoir-Faire · Varanasi &amp; Kanchipuram</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Pure Zari, Kadhua Brocade &amp; Unhurried Looms
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Every ORDHANI textile begins with hand-reeled mulberry silk and tested gold zari, interlocked motif by motif without floating threads on the reverse.
+            </p>
+            <div class="grid grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-outline-variant">
+              <div>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">320+ Hrs</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Handloom weaving per bridal heirloom</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Silk Mark</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Certified pure mulberry &amp; natural dyes</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 aspect-[4/3] overflow-hidden bg-surface-container order-1 lg:order-2">
+            <img src="images/image_12.png" alt="Macro detail of handwoven burgundy silk and antique gold zari brocade" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Campaign -->
+      <section class="relative w-full min-h-[620px] bg-deep-espresso overflow-hidden flex items-center">
+        <img src="images/image_13.png" alt="Woman in ivory and gold silk saree walking through a heritage colonnade" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-deep-espresso/65"></div>
+        <div class="relative z-10 max-w-[1360px] mx-auto px-page-margin-desktop w-full py-section-lg text-center flex flex-col items-center gap-gutter-lg">
+          <span class="font-label text-label-md uppercase tracking-widest text-warm-ivory" data-design-text-token="label-md">Autumn / Winter Couture Campaign</span>
+          <h2 class="font-display text-display-lg text-warm-ivory text-balance max-w-3xl" data-design-text-token="display-lg">
+            EVERY THREAD HAS A STORY.
+          </h2>
+          <a href="../collection/Collection.html" class="inline-flex items-center justify-center bg-surface text-on-surface px-gutter-xl py-gutter-md uppercase tracking-widest transition-colors duration-state-change hover:bg-primary hover:text-on-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">EXPLORE THE COLLECTION</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Customer Testimonials -->
+      <section class="max-w-[1360px] mx-auto px-page-margin-desktop py-section-lg">
+        <div class="text-center max-w-xl mx-auto mb-section-sm">
+          <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-md">Client Reflections</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Worn &amp; Cherished Worldwide</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl border-t border-outline-variant pt-gutter-xl">
+          <blockquote class="flex flex-col gap-gutter-md">
+            <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+              “The drape of the Royal Banarasi feels weightless yet architectural. It arrived in London in archival muslin, ready to be passed down.”
+            </p>
+            <footer class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">
+              Meera Kapoor — London
+            </footer>
+          </blockquote>
+          <blockquote class="flex flex-col gap-gutter-md">
+            <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+              “ORDHANI understands quiet luxury. The antique gold zari catches evening candlelight without ever feeling ostentatious.”
+            </p>
+            <footer class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">
+              Devika Singhania — Mumbai
+            </footer>
+          </blockquote>
+          <blockquote class="flex flex-col gap-gutter-md">
+            <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+              “For my sister&#39;s wedding in Jaipur, the Emerald Bridal Silk drew quiet admiration from every guest. True museum-grade craft.”
+            </p>
+            <footer class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">
+              Ananya Rao — Singapore
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Newsletter (Deep Burgundy Background) -->
+      <section id="newsletter" class="bg-primary text-on-primary py-section-lg">
+        <div class="max-w-2xl mx-auto px-page-margin-desktop text-center flex flex-col items-center gap-gutter-lg">
+          <span class="font-label text-label-md uppercase tracking-widest text-warm-ivory/80" data-design-text-token="label-md">Private Atelier Dispatch</span>
+          <h2 class="font-display text-display-md text-on-primary text-balance" data-design-text-token="display-md">
+            AN INVITATION TO ELEGANCE
+          </h2>
+          <p class="font-body text-body-lg text-warm-ivory/90 text-pretty" data-design-text-token="body-lg">
+            Discover new collections, timeless inspiration and stories from the world of ORDHANI.
+          </p>
+          <form class="w-full max-w-md flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm" onsubmit="event.preventDefault(); this.querySelector(&#39;button span&#39;).textContent=&#39;INVITED&#39;;">
+            <label for="newsletter-email" class="sr-only">Email Address</label>
+            <input id="newsletter-email" type="email" required placeholder="Enter your email address" class="flex-1 bg-transparent border border-warm-ivory/50 px-gutter-md py-gutter-md font-body text-body-md text-warm-ivory placeholder:text-warm-ivory/60 focus:border-warm-ivory focus:ring-0">
+            <button type="submit" class="bg-surface text-on-surface px-gutter-xl py-gutter-md uppercase tracking-widest transition-colors duration-state-change hover:bg-surface-container">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Subscribe</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface text-on-surface border-t border-outline-variant py-section-md">
+      <div class="max-w-[1360px] mx-auto px-page-margin-desktop">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-outline-variant">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-display text-headline-lg tracking-widest uppercase text-on-surface" data-design-text-token="headline-lg">ORDHANI</span>
+            <p class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">THE HOUSE OF INDIAN SAREES</p>
+            <p class="font-body text-body-md text-on-surface-variant max-w-sm pt-gutter-xs" data-design-text-token="body-md">
+              Heritage, woven into elegance. Handloom couture crafted in Varanasi &amp; Kanchipuram for collectors worldwide.
+            </p>
+          </div>
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md uppercase tracking-widest text-on-surface" data-design-text-token="label-md">The House</h3>
+            <a href="#brand-story" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">About Us</a>
+            <a href="#craftsmanship" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Our Craft</a>
+            <a href="../collection/Collection.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Collections</a>
+            <a href="#newsletter" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Contact</a>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md uppercase tracking-widest text-on-surface" data-design-text-token="label-md">Client Care</h3>
+            <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Customer Support</a>
+            <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Shipping &amp; Returns</a>
+            <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Privacy Policy</a>
+            <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Terms &amp; Conditions</a>
+          </div>
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md uppercase tracking-widest text-on-surface" data-design-text-token="label-md">Follow</h3>
+            <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Instagram</a>
+            <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Pinterest</a>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">© 2026 ORDHANI. All Rights Reserved.</p>
+          <p class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Varanasi · Kanchipuram · Mumbai</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick View Modal -->
+  <dialog id="quick-view-modal" class="p-0 bg-surface text-on-surface border border-outline-variant max-w-3xl w-full m-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-[3/4] bg-surface-container-low">
+        <img id="qv-img" src="images/image_7.png" alt class="w-full h-full object-cover object-top">
+      </div>
+      <div class="p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div>
+          <div class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+            <span id="qv-fabric" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Pure Katan Banarasi Silk</span>
+            <button type="button" id="close-qv-btn" aria-label="Close quick view" class="text-on-surface hover:text-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <h3 id="qv-title" class="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">Royal Banarasi Silk Saree</h3>
+          <p id="qv-price" class="font-body text-title-lg text-on-surface tabular-nums mb-gutter-lg" data-design-text-token="title-lg">₹12,999</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Handwoven on traditional pit looms with tested antique gold zari. Includes an unstitched 0.9m matching silk blouse piece.
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" id="qv-add-btn" class="w-full bg-primary text-on-primary py-gutter-md uppercase tracking-widest hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Shopping Bag</span>
+          </button>
+          <a href="../product-detail/ProductDetail.html" class="w-full text-center border border-on-surface text-on-surface py-gutter-md uppercase tracking-widest hover:bg-on-surface hover:text-surface transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">View Full Details</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shopping Bag Slide-Over Drawer -->
+  <dialog id="bag-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-right-01-title" class="p-0 m-0 ml-auto h-full max-h-[1024px] w-full max-w-md bg-surface text-on-surface border-l border-outline-variant" data-stitch-vh="max-h-[1024px]===max-h-screen">
+    <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+          <h2 id="drawer-right-01-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Your Shopping Bag (2)</h2>
+          <button type="button" id="close-bag-btn" aria-label="Close bag" class="w-9 h-9 inline-flex items-center justify-center text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex gap-gutter-md pb-gutter-md border-b border-outline-variant">
+            <img src="images/image_7.png" alt="Royal Banarasi Silk Saree" class="w-20 aspect-[3/4] object-cover object-top bg-surface-container-low">
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Royal Banarasi Silk Saree</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Deep Burgundy · Qty 1</p>
+              </div>
+              <p class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹12,999</p>
+            </div>
+          </div>
+          <div class="flex gap-gutter-md pb-gutter-md border-b border-outline-variant">
+            <img src="images/image_9.png" alt="Heritage Kanjivaram Saree" class="w-20 aspect-[3/4] object-cover object-top bg-surface-container-low">
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Heritage Kanjivaram Saree</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Temple Gold · Qty 1</p>
+              </div>
+              <p class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹24,999</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-md">Subtotal</span>
+          <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">₹37,998</span>
+        </div>
+        <a href="../checkout/Checkout.html" class="w-full text-center bg-primary text-on-primary py-gutter-md uppercase tracking-widest hover:bg-on-primary-container transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Proceed to Checkout</span>
+        </a>
+        <a href="../shopping-cart/ShoppingCart.html" class="w-full text-center border border-on-surface text-on-surface py-gutter-md uppercase tracking-widest hover:bg-on-surface hover:text-surface transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">View Full Bag</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var bagDrawer = document.getElementById('bag-drawer');
+      var openBagBtn = document.getElementById('open-bag-btn');
+      var closeBagBtn = document.getElementById('close-bag-btn');
+      if (openBagBtn && bagDrawer) openBagBtn.addEventListener('click', function () { bagDrawer.showModal(); });
+      if (closeBagBtn && bagDrawer) closeBagBtn.addEventListener('click', function () { bagDrawer.close(); });
+
+      var qvModal = document.getElementById('quick-view-modal');
+      var closeQvBtn = document.getElementById('close-qv-btn');
+      var qvAddBtn = document.getElementById('qv-add-btn');
+      var bagCountEl = document.getElementById('bag-count');
+
+      document.querySelectorAll('[data-quick-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var parts = btn.getAttribute('data-quick-view').split('|');
+          document.getElementById('qv-title').textContent = parts[0];
+          document.getElementById('qv-fabric').textContent = parts[1];
+          document.getElementById('qv-price').textContent = parts[2];
+          document.getElementById('qv-img').src = parts[3];
+          qvModal.showModal();
+        });
+      });
+      if (closeQvBtn && qvModal) closeQvBtn.addEventListener('click', function () { qvModal.close(); });
+      if (qvAddBtn) {
+        qvAddBtn.addEventListener('click', function () {
+          var count = parseInt(bagCountEl.textContent, 10) || 2;
+          bagCountEl.textContent = count + 1;
+          qvModal.close();
+          bagDrawer.showModal();
+        });
+      }
+      document.querySelectorAll('.wishlist-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var active = icon.style.fontVariationSettings.indexOf('1') !== -1;
+          icon.style.fontVariationSettings = active ? "'FILL' 0" : "'FILL' 1";
+          btn.classList.toggle('text-primary', !active);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
